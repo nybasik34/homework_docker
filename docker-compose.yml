@@ -1,0 +1,28 @@
+services:
+  web-app:
+    build: ./web
+    container_name: my-web-app
+    ports:
+      - "8098:5000"
+    networks:
+      - my-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: my-nginx
+    ports:
+      - "8099:80"
+    networks:
+      - my-network
+
+  client:
+    build: ./client
+    container_name: my-client
+    depends_on:
+      - web-app
+    networks:
+      - my-network
+
+networks:
+  my-network:
+    driver: bridge
